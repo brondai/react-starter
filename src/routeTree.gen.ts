@@ -9,68 +9,319 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as PublicRouteImport } from './routes/_public'
+import { Route as AuthRouteImport } from './routes/_auth'
+import { Route as PublicIndexRouteImport } from './routes/_public/index'
+import { Route as PublicContactRouteImport } from './routes/_public/contact'
+import { Route as PublicAboutRouteImport } from './routes/_public/about'
+import { Route as PublicAuthFlowRouteImport } from './routes/_public/_auth-flow'
+import { Route as AuthUsersIndexRouteImport } from './routes/_auth/users/index'
+import { Route as AuthRolesIndexRouteImport } from './routes/_auth/roles/index'
+import { Route as AuthMenusIndexRouteImport } from './routes/_auth/menus/index'
+import { Route as AuthDashboardIndexRouteImport } from './routes/_auth/dashboard/index'
+import { Route as PublicAuthFlowSignupRouteImport } from './routes/_public/_auth-flow/signup'
+import { Route as PublicAuthFlowLoginRouteImport } from './routes/_public/_auth-flow/login'
+import { Route as PublicAuthFlowForgotPasswordRouteImport } from './routes/_public/_auth-flow/forgot-password'
 
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const PublicRoute = PublicRouteImport.update({
+  id: '/_public',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicIndexRoute = PublicIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => PublicRoute,
 } as any)
+const PublicContactRoute = PublicContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicAboutRoute = PublicAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicAuthFlowRoute = PublicAuthFlowRouteImport.update({
+  id: '/_auth-flow',
+  getParentRoute: () => PublicRoute,
+} as any)
+const AuthUsersIndexRoute = AuthUsersIndexRouteImport.update({
+  id: '/users/',
+  path: '/users/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthRolesIndexRoute = AuthRolesIndexRouteImport.update({
+  id: '/roles/',
+  path: '/roles/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthMenusIndexRoute = AuthMenusIndexRouteImport.update({
+  id: '/menus/',
+  path: '/menus/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthDashboardIndexRoute = AuthDashboardIndexRouteImport.update({
+  id: '/dashboard/',
+  path: '/dashboard/',
+  getParentRoute: () => AuthRoute,
+} as any)
+const PublicAuthFlowSignupRoute = PublicAuthFlowSignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => PublicAuthFlowRoute,
+} as any)
+const PublicAuthFlowLoginRoute = PublicAuthFlowLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => PublicAuthFlowRoute,
+} as any)
+const PublicAuthFlowForgotPasswordRoute =
+  PublicAuthFlowForgotPasswordRouteImport.update({
+    id: '/forgot-password',
+    path: '/forgot-password',
+    getParentRoute: () => PublicAuthFlowRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/': typeof PublicIndexRoute
+  '/about': typeof PublicAboutRoute
+  '/contact': typeof PublicContactRoute
+  '/forgot-password': typeof PublicAuthFlowForgotPasswordRoute
+  '/login': typeof PublicAuthFlowLoginRoute
+  '/signup': typeof PublicAuthFlowSignupRoute
+  '/dashboard/': typeof AuthDashboardIndexRoute
+  '/menus/': typeof AuthMenusIndexRoute
+  '/roles/': typeof AuthRolesIndexRoute
+  '/users/': typeof AuthUsersIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/': typeof PublicIndexRoute
+  '/about': typeof PublicAboutRoute
+  '/contact': typeof PublicContactRoute
+  '/forgot-password': typeof PublicAuthFlowForgotPasswordRoute
+  '/login': typeof PublicAuthFlowLoginRoute
+  '/signup': typeof PublicAuthFlowSignupRoute
+  '/dashboard': typeof AuthDashboardIndexRoute
+  '/menus': typeof AuthMenusIndexRoute
+  '/roles': typeof AuthRolesIndexRoute
+  '/users': typeof AuthUsersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/_auth': typeof AuthRouteWithChildren
+  '/_public': typeof PublicRouteWithChildren
+  '/_public/_auth-flow': typeof PublicAuthFlowRouteWithChildren
+  '/_public/about': typeof PublicAboutRoute
+  '/_public/contact': typeof PublicContactRoute
+  '/_public/': typeof PublicIndexRoute
+  '/_public/_auth-flow/forgot-password': typeof PublicAuthFlowForgotPasswordRoute
+  '/_public/_auth-flow/login': typeof PublicAuthFlowLoginRoute
+  '/_public/_auth-flow/signup': typeof PublicAuthFlowSignupRoute
+  '/_auth/dashboard/': typeof AuthDashboardIndexRoute
+  '/_auth/menus/': typeof AuthMenusIndexRoute
+  '/_auth/roles/': typeof AuthRolesIndexRoute
+  '/_auth/users/': typeof AuthUsersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/forgot-password'
+    | '/login'
+    | '/signup'
+    | '/dashboard/'
+    | '/menus/'
+    | '/roles/'
+    | '/users/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about'
-  id: '__root__' | '/' | '/about'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/forgot-password'
+    | '/login'
+    | '/signup'
+    | '/dashboard'
+    | '/menus'
+    | '/roles'
+    | '/users'
+  id:
+    | '__root__'
+    | '/_auth'
+    | '/_public'
+    | '/_public/_auth-flow'
+    | '/_public/about'
+    | '/_public/contact'
+    | '/_public/'
+    | '/_public/_auth-flow/forgot-password'
+    | '/_public/_auth-flow/login'
+    | '/_public/_auth-flow/signup'
+    | '/_auth/dashboard/'
+    | '/_auth/menus/'
+    | '/_auth/roles/'
+    | '/_auth/users/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
+  AuthRoute: typeof AuthRouteWithChildren
+  PublicRoute: typeof PublicRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/_public': {
+      id: '/_public'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PublicRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_public/': {
+      id: '/_public/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof PublicIndexRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/contact': {
+      id: '/_public/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof PublicContactRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/about': {
+      id: '/_public/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof PublicAboutRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/_auth-flow': {
+      id: '/_public/_auth-flow'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PublicAuthFlowRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_auth/users/': {
+      id: '/_auth/users/'
+      path: '/users'
+      fullPath: '/users/'
+      preLoaderRoute: typeof AuthUsersIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/roles/': {
+      id: '/_auth/roles/'
+      path: '/roles'
+      fullPath: '/roles/'
+      preLoaderRoute: typeof AuthRolesIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/menus/': {
+      id: '/_auth/menus/'
+      path: '/menus'
+      fullPath: '/menus/'
+      preLoaderRoute: typeof AuthMenusIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/dashboard/': {
+      id: '/_auth/dashboard/'
+      path: '/dashboard'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof AuthDashboardIndexRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_public/_auth-flow/signup': {
+      id: '/_public/_auth-flow/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof PublicAuthFlowSignupRouteImport
+      parentRoute: typeof PublicAuthFlowRoute
+    }
+    '/_public/_auth-flow/login': {
+      id: '/_public/_auth-flow/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof PublicAuthFlowLoginRouteImport
+      parentRoute: typeof PublicAuthFlowRoute
+    }
+    '/_public/_auth-flow/forgot-password': {
+      id: '/_public/_auth-flow/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof PublicAuthFlowForgotPasswordRouteImport
+      parentRoute: typeof PublicAuthFlowRoute
     }
   }
 }
 
+interface AuthRouteChildren {
+  AuthDashboardIndexRoute: typeof AuthDashboardIndexRoute
+  AuthMenusIndexRoute: typeof AuthMenusIndexRoute
+  AuthRolesIndexRoute: typeof AuthRolesIndexRoute
+  AuthUsersIndexRoute: typeof AuthUsersIndexRoute
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthDashboardIndexRoute: AuthDashboardIndexRoute,
+  AuthMenusIndexRoute: AuthMenusIndexRoute,
+  AuthRolesIndexRoute: AuthRolesIndexRoute,
+  AuthUsersIndexRoute: AuthUsersIndexRoute,
+}
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
+interface PublicAuthFlowRouteChildren {
+  PublicAuthFlowForgotPasswordRoute: typeof PublicAuthFlowForgotPasswordRoute
+  PublicAuthFlowLoginRoute: typeof PublicAuthFlowLoginRoute
+  PublicAuthFlowSignupRoute: typeof PublicAuthFlowSignupRoute
+}
+
+const PublicAuthFlowRouteChildren: PublicAuthFlowRouteChildren = {
+  PublicAuthFlowForgotPasswordRoute: PublicAuthFlowForgotPasswordRoute,
+  PublicAuthFlowLoginRoute: PublicAuthFlowLoginRoute,
+  PublicAuthFlowSignupRoute: PublicAuthFlowSignupRoute,
+}
+
+const PublicAuthFlowRouteWithChildren = PublicAuthFlowRoute._addFileChildren(
+  PublicAuthFlowRouteChildren,
+)
+
+interface PublicRouteChildren {
+  PublicAuthFlowRoute: typeof PublicAuthFlowRouteWithChildren
+  PublicAboutRoute: typeof PublicAboutRoute
+  PublicContactRoute: typeof PublicContactRoute
+  PublicIndexRoute: typeof PublicIndexRoute
+}
+
+const PublicRouteChildren: PublicRouteChildren = {
+  PublicAuthFlowRoute: PublicAuthFlowRouteWithChildren,
+  PublicAboutRoute: PublicAboutRoute,
+  PublicContactRoute: PublicContactRoute,
+  PublicIndexRoute: PublicIndexRoute,
+}
+
+const PublicRouteWithChildren =
+  PublicRoute._addFileChildren(PublicRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
+  AuthRoute: AuthRouteWithChildren,
+  PublicRoute: PublicRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
