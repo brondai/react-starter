@@ -25,8 +25,8 @@ function LandingPage() {
               <Button size="lg" asChild>
                 <Link to="/signup">Get Started Free</Link>
               </Button>
-              <Button variant="outline" size="lg">
-                View Demo
+              <Button variant="outline" size="lg" asChild>
+                <Link to="/forms">Open Form Lab</Link>
               </Button>
             </div>
           </div>

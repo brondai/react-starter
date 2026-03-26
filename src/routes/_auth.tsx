@@ -1,6 +1,7 @@
 import { createFileRoute, Link, Outlet, useRouter } from "@tanstack/react-router";
 import { requireAuth } from "@/shared/lib/auth";
 import { useAuth } from "@/shared/contexts/auth-context";
+import { ThemeToggle } from "@/shared/components/ui/theme-toggle";
 
 export const Route = createFileRoute("/_auth")({
   ...requireAuth(),
@@ -55,6 +56,7 @@ function AuthLayout() {
         <header className="h-14 border-b flex items-center justify-between px-6">
           <span className="font-medium">Dashboard</span>
           <div className="flex items-center gap-4">
+            <ThemeToggle />
             <span className="text-sm text-muted-foreground">
               {user?.name || "User"}
             </span>

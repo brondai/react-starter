@@ -4,6 +4,7 @@ import {
   Outlet,
 } from "@tanstack/react-router";
 import { Button } from "@/shared/components/ui/button";
+import { ThemeToggle } from "@/shared/components/ui/theme-toggle";
 
 /**
  * Public Layout Group.
@@ -47,9 +48,16 @@ function PublicLayout() {
               >
                 Contact
               </Link>
+              <Link
+                to="/forms"
+                className="text-sm font-medium transition-colors hover:text-foreground/80 text-foreground/60 [&.active]:text-foreground"
+              >
+                Forms
+              </Link>
             </nav>
           </div>
           <div className="flex items-center gap-4">
+            <ThemeToggle />
             <Button variant="ghost" size="sm" asChild>
               <Link to="/login">Sign In</Link>
             </Button>

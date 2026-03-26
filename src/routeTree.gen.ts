@@ -15,6 +15,7 @@ import { Route as PublicIndexRouteImport } from './routes/_public/index'
 import { Route as PublicContactRouteImport } from './routes/_public/contact'
 import { Route as PublicAboutRouteImport } from './routes/_public/about'
 import { Route as PublicAuthFlowRouteImport } from './routes/_public/_auth-flow'
+import { Route as PublicFormsIndexRouteImport } from './routes/_public/forms/index'
 import { Route as AuthUsersIndexRouteImport } from './routes/_auth/users/index'
 import { Route as AuthRolesIndexRouteImport } from './routes/_auth/roles/index'
 import { Route as AuthMenusIndexRouteImport } from './routes/_auth/menus/index'
@@ -48,6 +49,11 @@ const PublicAboutRoute = PublicAboutRouteImport.update({
 } as any)
 const PublicAuthFlowRoute = PublicAuthFlowRouteImport.update({
   id: '/_auth-flow',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicFormsIndexRoute = PublicFormsIndexRouteImport.update({
+  id: '/forms/',
+  path: '/forms/',
   getParentRoute: () => PublicRoute,
 } as any)
 const AuthUsersIndexRoute = AuthUsersIndexRouteImport.update({
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/menus/': typeof AuthMenusIndexRoute
   '/roles/': typeof AuthRolesIndexRoute
   '/users/': typeof AuthUsersIndexRoute
+  '/forms/': typeof PublicFormsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof PublicIndexRoute
@@ -110,6 +117,7 @@ export interface FileRoutesByTo {
   '/menus': typeof AuthMenusIndexRoute
   '/roles': typeof AuthRolesIndexRoute
   '/users': typeof AuthUsersIndexRoute
+  '/forms': typeof PublicFormsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -126,6 +134,7 @@ export interface FileRoutesById {
   '/_auth/menus/': typeof AuthMenusIndexRoute
   '/_auth/roles/': typeof AuthRolesIndexRoute
   '/_auth/users/': typeof AuthUsersIndexRoute
+  '/_public/forms/': typeof PublicFormsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
     | '/menus/'
     | '/roles/'
     | '/users/'
+    | '/forms/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -152,6 +162,7 @@ export interface FileRouteTypes {
     | '/menus'
     | '/roles'
     | '/users'
+    | '/forms'
   id:
     | '__root__'
     | '/_auth'
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/_auth/menus/'
     | '/_auth/roles/'
     | '/_auth/users/'
+    | '/_public/forms/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -216,6 +228,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof PublicAuthFlowRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/forms/': {
+      id: '/_public/forms/'
+      path: '/forms'
+      fullPath: '/forms/'
+      preLoaderRoute: typeof PublicFormsIndexRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_auth/users/': {
@@ -307,6 +326,7 @@ interface PublicRouteChildren {
   PublicAboutRoute: typeof PublicAboutRoute
   PublicContactRoute: typeof PublicContactRoute
   PublicIndexRoute: typeof PublicIndexRoute
+  PublicFormsIndexRoute: typeof PublicFormsIndexRoute
 }
 
 const PublicRouteChildren: PublicRouteChildren = {
@@ -314,6 +334,7 @@ const PublicRouteChildren: PublicRouteChildren = {
   PublicAboutRoute: PublicAboutRoute,
   PublicContactRoute: PublicContactRoute,
   PublicIndexRoute: PublicIndexRoute,
+  PublicFormsIndexRoute: PublicFormsIndexRoute,
 }
 
 const PublicRouteWithChildren =
